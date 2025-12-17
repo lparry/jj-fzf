@@ -2,6 +2,11 @@
 
 ### Added:
 
+* Added `JJFZF_LOG_LIMIT` environment variable to limit the number of commits
+  displayed in the log view. This significantly improves performance in large
+  repositories where merge commits can expand to thousands of ancestors.
+  Example: `export JJFZF_LOG_LIMIT=200`
+
 * In the last month, jj-fzf underwent a complete rewrite. The new version has
   out of the box support for running jj commands with multiple revisions and
   extends utilization of new jj and fzf features.

@@ -56,6 +56,19 @@ The preview window shows commit details and diff information.
 When a key binding is pressed to modify the history, the actual `jj` command is displayed on stderr with its arguments.
 Quit `jj-fzf` with `Escape` or suspend it with `Ctrl-Z` to look at the execution trail.
 
+### Large Repositories
+
+In repositories with many commits (100k+), refreshing the log view can be slow even with a limited revset,
+because merge commits can expand to thousands of ancestors within a few generations.
+Set the `JJFZF_LOG_LIMIT` environment variable to limit the number of commits displayed:
+
+```bash
+export JJFZF_LOG_LIMIT=200
+```
+
+This passes `--limit` to `jj log`, ensuring fast refreshes regardless of how many commits match the revset.
+A value of 100-500 is recommended for interactive use.
+
 <!-- FEATURES -->
 ## Demo Screencasts
 

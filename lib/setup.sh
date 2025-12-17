@@ -172,6 +172,7 @@ export JJFZF_REVISION_TMPL='if(self.divergent()||self.hidden(),commit_id,change_
 
 # == jjfzf_log0 ==
 # Write current log with 0-separation
+# Set JJFZF_LOG_LIMIT to limit the number of commits displayed (e.g. export JJFZF_LOG_LIMIT=200)
 jjfzf_log0()
 (
   set -Eeuo pipefail
@@ -180,7 +181,9 @@ jjfzf_log0()
   TMPL=$($JJ config get jj-fzf.log_template 2>/dev/null) ||
     TMPL=$($JJ config get templates.log 2>/dev/null) ||
     TMPL=builtin_log_oneline
-  jjfzf_jjlog $JJFZF_COLOR -r "$REVSET" \
+  LIMIT_ARG=()
+  test -n "${JJFZF_LOG_LIMIT-}" && LIMIT_ARG=(--limit "$JJFZF_LOG_LIMIT")
+  jjfzf_jjlog $JJFZF_COLOR -r "$REVSET" "${LIMIT_ARG[@]}" \
       -T " '¸'++stringify($JJFZF_REVISION_TMPL)++'¸¸' ++ $TMPL " 2>&1 |
     sed '/¸¸/s/^/\x00/ ; 1s/^\x00//'
 )
